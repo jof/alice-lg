@@ -11,6 +11,7 @@ import (
 	"github.com/alice-lg/alice-lg/pkg/api"
 	"github.com/alice-lg/alice-lg/pkg/decoders"
 	"github.com/alice-lg/alice-lg/pkg/pools"
+	"github.com/alice-lg/alice-lg/pkg/sources"
 )
 
 // MultiTableBirdwatcher implements a birdwatcher with
@@ -643,6 +644,13 @@ func (src *MultiTableBirdwatcher) Neighbors(
 		}
 		response = res
 	}
+
+	neighbors, err := sources.FilterHiddenNeighbors(
+		response.Neighbors, src.config.HiddenNeighbors)
+	if err != nil {
+		return nil, err
+	}
+	response.Neighbors = neighbors
 
 	// Cache result
 	src.neighborsCache.Set(response)
