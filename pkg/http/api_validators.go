@@ -2,6 +2,7 @@ package http
 
 import (
 	"fmt"
+	"net/netip"
 	"regexp"
 	"strings"
 
@@ -67,8 +68,14 @@ var reValidNeighborID = regexp.MustCompile(`^[A-Za-z0-9_]+$`)
 // validateNeighborID rejects neighborId values that contain URL structural
 // characters (e.g. '?', '#', '&') which would otherwise be injected into
 // internal birdwatcher API URLs when concatenated without encoding.
+//
+// OpenBGPD and GoBGP sources identify neighbors by their peer address,
+// so a plain IPv4/IPv6 literal (without zone) is accepted as well.
 func validateNeighborID(id string) (string, error) {
-	if !reValidNeighborID.MatchString(id) {
+	if reValidNeighborID.MatchString(id) {
+		return id, nil
+	}
+	if addr, err := netip.ParseAddr(id); err != nil || addr.Zone() != "" {
 		return "", &ErrValidationFailed{
 			Param:  "neighborId",
 			Reason: "neighborId contains invalid characters",
