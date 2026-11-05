@@ -83,7 +83,7 @@ func TestDecodeRoutes(t *testing.T) {
 }
 
 func TestDecodeExtendedCommunities(t *testing.T) {
-	data := []any{"rt 123:456", "error invalid community"}
+	data := []any{"rt 123:456", "error invalid community", "ovs valid", "ovs not-found"}
 	comms := decodeExtendedCommunities(data)
 	if len(comms) != 1 {
 		t.Fatal("expected 1 valid community")

@@ -253,6 +253,12 @@ func decodeExtendedCommunities(c any) api.ExtCommunities {
 			log.Printf("can not decode ext. community: %q (expected format: TYPE VALUE:VALUE)", com)
 			continue
 		}
+		// RFC 8097 origin validation state ("ovs valid", "ovs not-found",
+		// "ovs invalid") is set on most routes by bgpd's RPKI evaluation and
+		// has no VALUE:VALUE form; skip it without logging.
+		if tokens[0] == "ovs" {
+			continue
+		}
 		nums := decoders.IntListFromStrings(
 			strings.SplitN(tokens[1], ":", 2))
 		if len(nums) != 2 {
