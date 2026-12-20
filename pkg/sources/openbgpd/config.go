@@ -10,9 +10,8 @@ import (
 
 // Config is a OpenBGPD source config
 type Config struct {
-	ID              string
-	Name            string
-	HiddenNeighbors []string
+	ID   string
+	Name string
 
 	CacheTTL        time.Duration
 	RoutesCacheSize int

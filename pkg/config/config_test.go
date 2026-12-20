@@ -2,6 +2,9 @@ package config
 
 import (
 	"testing"
+
+	"github.com/alice-lg/alice-lg/pkg/sources/birdwatcher"
+	"github.com/alice-lg/alice-lg/pkg/sources/gobgp"
 )
 
 // Test configuration loading and parsing
@@ -55,13 +58,14 @@ func TestSourceConfig(t *testing.T) {
 	rs2 := config.Sources[1] // Birdwatcher v6
 	rs3 := config.Sources[2] // GoBGP
 
-	if rs1.Backend != SourceBackendBirdwatcher {
+	nilBirdwatcherConfig := birdwatcher.Config{}
+	if rs1.Birdwatcher == nilBirdwatcherConfig {
 		t.Errorf(
 			"Example routeserver %s should have been identified as a birdwatcher source but was not",
 			rs1.Name,
 		)
 	}
-	if rs2.Backend != SourceBackendBirdwatcher {
+	if rs2.Birdwatcher == nilBirdwatcherConfig {
 		t.Errorf(
 			"Example routeserver %s should have been identified as a birdwatcher source but was not",
 			rs2.Name,
@@ -74,7 +78,8 @@ func TestSourceConfig(t *testing.T) {
 			t.Error("Unexpected StreamParserThrottle", rs2.Birdwatcher.StreamParserThrottle)
 		}
 	}
-	if rs3.Backend != SourceBackendGoBGP {
+	nilGoBGPConfig := gobgp.Config{}
+	if rs3.GoBGP == nilGoBGPConfig {
 		t.Errorf(
 			"Example routeserver %s should have been identified as a gobgp source but was not",
 			rs3.Name,
